@@ -7,8 +7,8 @@ style it however you like.
 ![settings](docs/settings.png)
 ![overlay styles](docs/overlay-styles.png)
 
-> **Status:** not yet tested on real hardware by the author. It was tested on a PC with a fake display / framebuffer, the ARM
-> binaries were run under emulation, and the installer was tested on a copy of Onion's `runtime.sh`. Bug reports are very welcome.
+> **Status:** not yet tested on other devices. The ARM
+> binaries were run only on the MM+. Bug reports are very welcome.
 
 ## Features
 
