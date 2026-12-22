@@ -1,6 +1,6 @@
 {
 "label":"MiyooAfterBurner",
-"icon":"",
+"icon":"icon.png",
 "iconsel":"",
 "launch":"launch.sh",
 "description":"FPS / 1% low / CPU / RAM / battery overlay - settings"
