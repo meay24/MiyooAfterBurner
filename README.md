@@ -6,7 +6,7 @@ style it however you like.
 
 ![settings](docs/settings.png)
 ![overlay styles](docs/overlay-styles.png)
-
+![in game preview](docs/PSX.png)
 > **Status:** not yet tested on other devices. The ARM
 > binaries were run only on the MM+. Bug reports are very welcome.
 
