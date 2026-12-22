@@ -1,0 +1,58 @@
+MiyooAfterBurner v0.5  -  FPS / 1% low / CPU / RAM / battery overlay for Miyoo Mini (Plus) + OnionOS
+=====================================================================================
+
+WHAT'S NEW IN v0.5: a settings app (open "MiyooAfterBurner" from the Apps list). Everything saves at once and the
+overlay picks it up within a second, in menus and in games:
+  1. Shortcut        record any two-button combo (hold the 1st, press the 2nd). A = record, X = turn the shortcut off.
+  2. Stats           show/hide FPS, 1% Low, CPU, RAM and Battery (new) one by one.
+  3. Layout          Stacked (one line each) or Side by side (one wide strip).
+  4. Colours         every stat has its own colour: RGB sliders, or L1/R1 to flip through 16 presets.
+  5. Position        nine spots: top / middle / bottom x left / center / right.
+  6. Graphs          a history graph (last 40 s) can be switched on per stat.
+  7. Font            Pixel (retro 5x7) or Modern (clean sans-serif, Inter).
+  Also: Size 1-4 (the overlay shrinks by itself if it would not fit the screen), Overlay ON/OFF, Reset to defaults.
+  Y in the app shows the overlay at its real size on a mock game screen (the live preview is half size).
+
+INSTALL / UPDATE
+  Copy App/MiyooAfterBurner to /mnt/SDCARD/App/ (overwrite the old one; your old settings file is replaced by the
+  new format, so set things up again). Open the app once: it installs three small hooks into
+  /mnt/SDCARD/.tmp_update/runtime.sh (backup: runtime.sh.afterburner.bak) and then shows the settings.
+  Restart the console once so games load the library as well. If you update from v0.4 you do not need to restart.
+  Default shortcut is still MENU + DOWN. Keep in mind Onion/RetroArch use some combos themselves; MENU + something
+  is the safest family. The settings app warns nothing about clashes, so test the combo you choose.
+
+THE STATS
+  FPS      NEW frames reaching the screen per second (RetroArch's own counter, e.g. 58.7, counts emulation ticks
+           including repeated frames; a 30 fps PlayStation game legitimately shows 30 here).
+  1% LOW   average fps of the slowest 1% of frames over about the last 15 seconds
+  CPU      total CPU use      RAM  used memory in percent
+  BATTERY  read from Onion's battery monitor (/tmp/percBat). Shows "--" if that is not available and "CHG" when
+           Onion reports charging. The Mini Plus does not report charging that way, so there it just shows the level.
+  GPU      not shown: the SSD202D has no GPU counter software can read, so there is no honest number.
+  Only enabled stats are measured, so hiding CPU/RAM/Battery also saves a little work.
+
+IF SOMETHING LOOKS WRONG
+  - Leftover pieces of an old overlay after you move/resize it: the daemon cannot repaint what is under it; the next
+    screen refresh of the menu/game clears it. Games redraw every frame, so you will mostly notice it in static menus.
+  - Nothing appears in games: play for ~10 s, then look at ab.log (debug=1 in afterburner.conf; set it to 0 later).
+  - The settings app has its own log: abconfig.log.
+  - You can still edit afterburner.conf by hand (the key codes for the shortcut are listed in the file).
+
+HOW IT WORKS (unchanged from v0.4)
+  afterburner.so (LD_PRELOAD) hooks the framebuffer page flip in games; afterburnd paints the overlay into the
+  framebuffer in menus and apps, like Onion's own volume/brightness bars. While the settings app is open it keeps the
+  daemon quiet and draws the preview itself, and the shortcut is paused while you record a new one.
+  The preview and the real overlay are drawn by the same code (abrender.h).
+
+LIMITS (v0.5)
+  - NOT TESTED ON REAL HARDWARE. Tested: the settings app on a PC with a fake display and keys (all screens, saving,
+    shortcut recording), the overlay renderer (both fonts, both layouts, graphs, colours), the daemon against a fake
+    framebuffer (position, layout, font, battery, live reload, custom shortcut), the ARM binaries starting under
+    emulation, and the installer on a copy of Onion's real runtime.sh. Please report what you see.
+  - Outside games the overlay FPS means "new screens per second" (a static menu shows 0).
+  - The overlay is drawn on the framebuffer, so screenshots/recordings include it.
+
+UNINSTALL
+  Delete the App/MiyooAfterBurner folder (optionally copy runtime.sh.afterburner.bak over runtime.sh).
+
+Source (GPLv3) is in source/ (build.sh). The Modern font is Inter (SIL Open Font License 1.1), pre-rendered into abfont_modern.h.
